@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Character {
+  id      Int     @id @default(autoincrement())
+  name    String  @unique
+  moves   Move[]
+}
+
+model Move {
+  id              Int      @id @default(autoincrement())
+  command         String
+  name            String?
+  startup         Int?
+  onBlock         Int?
+  onHit           Int?
+  onCounterHit    Int?
+  notes           String?
+
+  characterId     Int
+  character       Character @relation(fields: [characterId], references: [id])
+}
